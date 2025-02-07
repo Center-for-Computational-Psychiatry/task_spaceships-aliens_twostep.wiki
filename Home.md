@@ -2,51 +2,53 @@
 
 This guide explains how the game code works and how to make modifications. 
 
-Link to Task: http://spaceships-aliens.vercel.app/
-
-## How the Game Code Works
-This game involves different stages, rounds, and player actions. The player can make choices, earn rewards, and progress through various stages. The code controls game logic, tracks progress, and handles rewards.
 
 ## Main Files and Folders
 
-* /src/experiment.ts: All code for the game logic lives here. Most changes to the game will happen here, e.g. number of rounds, probability likelihood assignments, etc. 
+- **`/src/experiment.ts`** – Contains all game logic. Most changes to the game will happen here, such as the number of rounds, probability assignments, etc.
+
+- **`index.html`** – Defines the structure of the project. This includes game instructions, image placement, and image loading.
+
+- **`styles.css`** – Handles visual adjustments like fonts, background colors, spacing, margins, and image alignment. CSS resources can be easily found online or through ChatGPT.
+
+- **`/img` folder** – Stores images used in the experiment. The `old` subfolder contains inactive images kept for reference.
+
+- **`/data` folder** – Stores experiment data. A CSV file is saved here whenever someone exits the game window or completes the task.  
+  ⚠ **Note:** Merge conflicts may occur if a CSV file gets saved while you are making local changes. Always run `git pull` before `git push` to avoid conflicts.  
 
 
-* index.html: The bones/structure of the project code lives here. This includes the text for game instructions, the placement of images, the loading of images, etc.
+📖 Read more: [Using Git for Version Control](https://docs.google.com/document/d/1VK76DokzWm9-akg3yU-NRGyrnWGtrcxrbPOq5-lQRLU/edit?pli=1#heading=h.ds1v8pkhwica).
 
-
-* styles.css: If you need to make visual adjustments to font/background colors, spacing, margins, alignment of images, go here. There is no guide for CSS in this doc, but CSS is easily queryable online and with ChatGPT. 
-
-
-* /img folder: Contains images used in the experiment. The “old” folder contains previously used images that are inactive but kept as a reference. 
-
-
-* /data folder: Contains experiment data. A CSV file is saved here every time someone exits the game window, or completes the task. Please be aware that merge conflicts will occur if a CSV file gets saved while you are making changes to your local machine. It is always best to run “git pull” command before running “git push” when publishing your code changes. (Read: [Using Git for Version Control](https://docs.google.com/document/d/1VK76DokzWm9-akg3yU-NRGyrnWGtrcxrbPOq5-lQRLU/edit?pli=1#heading=h.ds1v8pkhwica)).
 
 ## Key Variables
 
-Rounds & Stages:
-* round: Tracks the current round number. Initially set to 1.
-* practiceRounds, mainRounds: Define the number of rounds in practice and main stages.
-* totalRounds: Keeps track of the total rounds (initially set to practice rounds).
-* points: Tracks the player's current points.
-* currentStage: Tracks the current stage of the game (e.g., intake, welcome, instructions, practiceStage1, etc.).
+This game involves different stages, rounds, and player actions. Players can make choices, earn rewards, and progress through various stages. The code controls game logic, tracks progress, and handles rewards.
 
-Results Tracking:
-* results: An array that stores the outcome of each round, including stage, choice, reward, and points.
+### Rounds & Stages
+- **`round`** – Tracks the current round number (initially set to 1).  
+- **`practiceRounds`, `mainRounds`** – Define the number of rounds in practice and main stages.  
+- **`totalRounds`** – Tracks the total number of rounds (initially set to practice rounds).  
+- **`points`** – Tracks the player's current points.  
+- **`currentStage`** – Tracks the current stage of the game (e.g., `intake`, `welcome`, `instructions`, `practiceStage1`, etc.).  
 
-Game Control:
-* keyInputAllowed: A flag to control whether keyboard input is allowed at any given moment.
+### Results Tracking
+- **`results`** – An array storing the outcome of each round, including stage, choice, reward, and points.  
 
-Rewards:
-The code includes different rewards for the game (e.g., gems or dirt). Each reward has associated points, an image, and a message.
+### Game Control
+- **`keyInputAllowed`** – A flag to control whether keyboard input is allowed at any given moment.  
 
-Stage Probability: 
-* stage1Probability: The probability associated with outcomes in stage 1.
-* stage2Options: An object containing different probability settings for stage 2, based on choices (A, B, C, or D).
+### Rewards
+The game includes different types of rewards (e.g., gems or dirt). Each reward has associated points, an image, and a message.  
 
-Intertrial Intervals:
-intertrialInterval1, intertrialInterval2: Variables used to set the intervals between trials.
+### Stage Probability  
+- **`stage1Probability`** – The probability associated with outcomes in stage 1.  
+- **`stage2Options`** – An object containing different probability settings for stage 2, based on choices (`A`, `B`, `C`, or `D`).  
+
+### Intertrial Intervals  
+Variables used to set the intervals between trials:  
+- **`intertrialInterval1`**  
+- **`intertrialInterval2`**  
+
 
 ## Game Flow
 * Stages & Rounds: The game progresses through different stages, such as "intake," "welcome," and various instruction screens. The main gameplay involves practice and main stages where the player makes choices and earns rewards.
@@ -145,9 +147,75 @@ tsc
 
 If there are any errors in compiling, don’t panic! The errors can usually be resolved by copy/pasting the errors into ChatGPT or another LLM. Any errors encountered here are usually basic (e.g. syntax errors) and readily solvable. 
 
+## Deploying Your Project using Render
 
-## Managing Deployment with Vercel
-The project is deployed on Vercel, a platform for frontend deployments. Typically, you should not need to interact with the Vercel dashboard frequently. You can view the deployment status, manage environments, and access deployment logs. In case of deployment issues or to redeploy manually, you can use the dashboard options available for your project.
+To launch your experiment online, follow these steps to deploy your application on [[Render](https://render.com/)](https://render.com/).
+
+### 1. **Prepare Your Repository**
+Ensure the application has the following Flask files:
+- `app.py` (or your main Flask file)
+- `requirements.txt` (listing all dependencies)
+- Any additional required files (e.g., `templates/`, `static/`)
+
+### 2. **Push to GitHub**
+If your code is not already in a GitHub repository, initialize one and push your changes:
+```sh
+git init
+git add .
+git commit -m "Initial commit"
+git branch -M main
+git remote add origin https://github.com/yourusername/your-repo.git
+git push -u origin main
+```
+
+### 3. **Create a New Web Service on Render**
+1. Go to [[Render Dashboard](https://dashboard.render.com/)](https://dashboard.render.com/).
+2. Click **New Web Service**.
+3. Connect your GitHub repository.
+4. Select your branch (usually `main`).
+
+### 4. **Set Environment Variables**
+1. Go to the **Environment Variables** section.
+2. Add the following variable:
+   ```plaintext
+   Key: FLASK_ENV
+   Value: production
+   ```
+
+### 5. **Configure Build and Start Commands**
+- **Build Command:**
+  ```sh
+  pip install -r requirements.txt
+  ```
+- **Start Command:**
+  ```sh
+  python app.py
+  ```
+
+### 6. **Ensure Flask Binds to the Correct Host and Port**
+Modify `app.py` to use the `PORT` environment variable:
+```python
+import os
+
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 10000))  # Use Render's assigned port
+    app.run(host="0.0.0.0", port=port, debug=False)
+```
+
+### 7. **Deploy and Test**
+- Click **Deploy** on Render.
+- Wait for the deployment to complete.
+- Once deployed, visit the provided URL to test your Flask app.
+
+### 8. **Troubleshooting**
+If deployment fails, check:
+- Render’s **logs** for errors.
+- The correct **host and port binding** in `app.py`.
+- That **all dependencies** are listed in `requirements.txt`.
+
+
+## Managing Deployment with Render
+The project is deployed on Render, a platform for web application deployments. On Render, you can view the deployment status, manage environments, and access deployment logs. In case of deployment issues or to redeploy manually, you can use the dashboard options available for your project. Typically, you should not need to interact with the Render dashboard frequently. 
 
 ## Final Notes
 This code is designed to be flexible, allowing researchers to modify stages, rewards, rounds, and probabilities easily. Experiment with the variables and logic to customize the game to your needs. Always test changes thoroughly to ensure the game runs smoothly.
